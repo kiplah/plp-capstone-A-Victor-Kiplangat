@@ -1,0 +1,116 @@
+{
+  "initial_rows": 5030,
+  "steps": [
+    {
+      "step": "load",
+      "description": "Loaded raw CSV",
+      "rows_before": 5030,
+      "rows_after": 5030,
+      "columns": [
+        "order_id",
+        "customer_id",
+        "customer_name",
+        "customer_email",
+        "order_date",
+        "product_category",
+        "unit_price",
+        "quantity",
+        "discount_pct",
+        "region",
+        "acquisition_channel",
+        "returned"
+      ]
+    },
+    {
+      "step": "remove_exact_duplicates",
+      "description": "Dropped exact duplicate rows",
+      "rows_removed": 30,
+      "rows_before": 5030,
+      "rows_after": 5000
+    },
+    {
+      "step": "impute_missing_customer_id",
+      "description": "Imputed missing customer_id with 'UNKNOWN'",
+      "count": 50
+    },
+    {
+      "step": "strip_whitespace",
+      "description": "Stripped leading/trailing whitespace from string columns",
+      "columns_affected": [
+        "order_id",
+        "customer_id",
+        "customer_name",
+        "customer_email",
+        "order_date",
+        "product_category",
+        "region",
+        "acquisition_channel"
+      ]
+    },
+    {
+      "step": "impute_missing_customer_id",
+      "description": "Imputed missing customer_id with 'UNKNOWN'",
+      "count": 50
+    },
+    {
+      "step": "fix_unit_price",
+      "description": "Fixed negative prices and capped outliers at 99th percentile",
+      "negative_prices_fixed": 10,
+      "outliers_capped": 50,
+      "p99_threshold": 220.75
+    },
+    {
+      "step": "parse_dates",
+      "description": "Parsed order_date to datetime; dropped rows with unparseable dates",
+      "rows_removed": 0,
+      "rows_before": 5000,
+      "rows_after": 5000
+    },
+    {
+      "step": "standardize_categoricals",
+      "description": "Applied title case to categorical columns",
+      "categories": [
+        "Apparel",
+        "Home & Kitchen",
+        "Electronics",
+        "Sports",
+        "Beauty"
+      ],
+      "regions": [
+        "North America",
+        "Emea",
+        "Apac",
+        "Latin America"
+      ],
+      "channels": [
+        "Organic Search",
+        "Email Campaign",
+        "Paid Digital",
+        "Social Media",
+        "Direct"
+      ]
+    },
+    {
+      "step": "add_derived_fields",
+      "description": "Added line_revenue, order_year, order_month, order_quarter, order_dayofweek"
+    },
+    {
+      "step": "add_quality_flags",
+      "description": "Added quality flag columns for high price, bulk quantity, high discount"
+    },
+    {
+      "step": "complete",
+      "description": "Cleaning pipeline completed",
+      "final_rows": 5000,
+      "total_rows_removed": 30
+    }
+  ],
+  "final_rows": 5000,
+  "issues_found": {
+    "exact_duplicates": 30,
+    "missing_customer_id": 50,
+    "negative_prices": 10,
+    "price_outliers": 50,
+    "unparseable_dates": 0
+  }
+}
