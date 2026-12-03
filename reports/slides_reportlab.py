@@ -73,7 +73,7 @@ def footer_bar(canvas, doc, page_num, total=10):
     canvas.setFont('Helvetica-Oblique', 7)
     canvas.setFillColor(MED_GRAY)
     canvas.drawCentredString(PAGE_W/2, 6*mm,
-        f'Brightmart Capstone — Jane Doe — 2026-12-03 — Page {page_num}/{total}')
+        f'Brightmart Capstone — Victor Kiplangat — 2026-12-03 — Page {page_num}/{total}')
     canvas.restoreState()
 
 def make_table(data, col_widths=None, header_row=0):
@@ -108,7 +108,7 @@ def build_slides():
         leftMargin=MARGIN, rightMargin=MARGIN,
         topMargin=28*mm, bottomMargin=15*mm,
         title='Brightmart Capstone Presentation',
-        author='Jane Doe'
+        author='Victor Kiplangat'
     )
 
     story = []
@@ -131,7 +131,7 @@ def build_slides():
             parent=styles['Title'], fontSize=18, leading=22, textColor=white,
             alignment=TA_CENTER, fontName='Helvetica')),
         Spacer(1, 25*mm),
-        Paragraph('Presented by: Jane Doe, Junior Data Analyst', ParagraphStyle('TitleInfo',
+        Paragraph('Presented by: Victor Kiplangat, Junior Data Analyst', ParagraphStyle('TitleInfo',
             parent=styles['Title'], fontSize=16, leading=20, textColor=white,
             alignment=TA_CENTER, fontName='Helvetica')),
         Paragraph('Date: December 3, 2026', ParagraphStyle('TitleInfo2',

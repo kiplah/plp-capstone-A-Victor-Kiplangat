@@ -1,7 +1,7 @@
 # Executive Summary: Brightmart E-Commerce Analytics Capstone
 
 **Prepared for**: VP of Growth & CMO, Brightmart  
-**Prepared by**: Jane Doe, Junior Data Analyst  
+**Prepared by**: Victor Kiplangat, Junior Data Analyst  
 **Date**: December 3, 2026  
 **Classification**: Internal — Confidential
 
