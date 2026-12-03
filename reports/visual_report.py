@@ -227,7 +227,7 @@ for i in range(len(cat_order)):
 # ============================================================
 # FOOTER
 # ============================================================
-fig.text(0.5, 0.02, 'Data: Brightmart Synthetic Dataset (n=5,000 orders) | Generated: 2026-12-03 | Analyst: Jane Doe',
+fig.text(0.5, 0.02, 'Data: Brightmart Synthetic Dataset (n=5,000 orders) | Generated: 2026-12-03 | Analyst: Victor Kiplangat',
          ha='center', fontsize=8, color='#888')
 
 # Save

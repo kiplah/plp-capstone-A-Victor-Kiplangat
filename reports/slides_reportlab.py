@@ -92,6 +92,7 @@ def make_table(data, col_widths=None, header_row=0):
         ('LEFTPADDING', (0, 0), (-1, -1), 4),
         ('RIGHTPADDING', (0, 0), (-1, -1), 4),
     ])
+    # Convert strings to Paragraphs for wrapping
     table_data = []
     for row in data:
         table_data.append([Paragraph(str(cell), styles['TableCell'] if i > 0 else styles['TableHeader'])
@@ -137,18 +138,45 @@ def build_slides():
         Paragraph('Date: December 3, 2026', ParagraphStyle('TitleInfo2',
             parent=styles['Title'], fontSize=16, leading=20, textColor=white,
             alignment=TA_CENTER, fontName='Helvetica')),
-        Spacer(1, 15*mm),
+        Spacer(1, 20*mm),
         Paragraph('PLP Data Analytics Program — End-to-End Capstone', ParagraphStyle('TitleFoot',
             parent=styles['Title'], fontSize=12, leading=16, textColor=HexColor('#BBBBBB'),
             alignment=TA_CENTER, fontName='Helvetica-Oblique')),
     ]
+
+    # Custom title page with full background
+    def title_page(canvas, doc):
+        canvas.saveState()
+        canvas.setFillColor(PRIMARY)
+        canvas.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
+        canvas.restoreState()
     story.append(KeepTogether(title_elements))
     story.append(PageBreak())
 
     # ============================================================
-    # SLIDE 2: BUSINESS CONTEXT (with agenda)
+    # SLIDE 2: AGENDA
     # ============================================================
-    page_num += 1
+    agenda_bullets = [
+        'Business Context &amp; The Ask',
+        'Data &amp; Quality — What We Worked With',
+        'Key Findings — The Three Revenue Leaks',
+        'Statistical Evidence — What the Numbers Prove',
+        'Recommendations — Prioritized Action Plan',
+        'Business Impact — The $1M+ Opportunity',
+        'Code Walkthrough — Reproducible Pipeline',
+        'Q&amp;A'
+    ]
+    elements = [
+        Paragraph('Agenda', styles['SlideTitle']),
+        Paragraph('7-minute story + 3-minute code walkthrough', styles['SlideSubtitle']),
+        Spacer(1, 8*mm),
+    ] + [Paragraph(f'• {b}', styles['BulletText']) for b in agenda_bullets]
+    story.append(KeepTogether(elements))
+    story.append(PageBreak())
+
+    # ============================================================
+    # SLIDE 3: BUSINESS CONTEXT
+    # ============================================================
     ctx_bullets = [
         'Stakeholder: VP Growth (revenue target: $5M ARR) + CMO (channel efficiency)',
         'Decision: Reallocate marketing spend across 5 channels; set discount policy; launch retention program',
@@ -159,22 +187,19 @@ def build_slides():
         '   3. Which channels acquire high-LTV customers?',
         '   4. Where are returns concentrated?',
         '   5. What drives repeat purchase behavior?',
-        'Success Criteria: Actionable recommendations with quantified impact, statistical rigor, reproducible code',
-        '',
-        '<b>Flow:</b> Context → Data Quality → 3 Key Findings → Statistical Evidence → Recommendations → Impact → Code Walkthrough → Q&amp;A'
+        'Success Criteria: Actionable recommendations with quantified impact, statistical rigor, reproducible code'
     ]
     elements = [
         Paragraph('Business Context: The Stakeholder Ask', styles['SlideTitle']),
         Paragraph('VP of Growth &amp; CMO need to decide: where to invest next $1M marketing budget?', styles['SlideSubtitle']),
-        Spacer(1, 3*mm),
-    ] + [Paragraph(f'• {b}', styles['BulletText']) if b else Spacer(1, 2*mm) for b in ctx_bullets]
+        Spacer(1, 5*mm),
+    ] + [Paragraph(f'• {b}', styles['BulletText']) for b in ctx_bullets]
     story.append(KeepTogether(elements))
     story.append(PageBreak())
 
     # ============================================================
-    # SLIDE 3: DATA QUALITY
+    # SLIDE 4: DATA QUALITY
     # ============================================================
-    page_num += 1
     dq_bullets = [
         'Completeness: 50 missing customer_id (1%) → imputed "UNKNOWN"',
         'Uniqueness: 30 exact duplicate rows → removed',
@@ -189,15 +214,14 @@ def build_slides():
     elements = [
         Paragraph('Data Preparation: Six-Dimension Quality Audit', styles['SlideTitle']),
         Paragraph('Raw data had intentional issues — cleaning pipeline fixes all', styles['SlideSubtitle']),
-        Spacer(1, 3*mm),
+        Spacer(1, 5*mm),
     ] + [Paragraph(f'• {b}', styles['BulletText']) for b in dq_bullets]
     story.append(KeepTogether(elements))
     story.append(PageBreak())
 
     # ============================================================
-    # SLIDE 4: FINDING 1 - REVENUE CONCENTRATION
+    # SLIDE 5: FINDING 1 - REVENUE CONCENTRATION
     # ============================================================
-    page_num += 1
     cat_table_data = [
         ['Category', 'Orders', 'Revenue', 'AOV', 'Return Rate'],
         ['Electronics', '1,248', '$1.93M', '$1,544', '12.0%'],
@@ -222,9 +246,8 @@ def build_slides():
     story.append(PageBreak())
 
     # ============================================================
-    # SLIDE 5: FINDING 2 - DISCOUNTS
+    # SLIDE 6: FINDING 2 - DISCOUNTS
     # ============================================================
-    page_num += 1
     disc_table_data = [
         ['Discount Band', 'Orders', 'Revenue', 'AOV', 'Return Rate'],
         ['0% (Baseline)', '2,001', '$1.89M', '$947', '9.8%'],
@@ -250,9 +273,8 @@ def build_slides():
     story.append(PageBreak())
 
     # ============================================================
-    # SLIDE 6: FINDING 3 - CHANNEL MIX
+    # SLIDE 7: FINDING 3 - CHANNEL MIX
     # ============================================================
-    page_num += 1
     chan_table_data = [
         ['Channel', 'Revenue', 'AOV', 'Return Rate', 'Repeat Rate', 'Rev Rank'],
         ['Paid Digital', '$1.73M', '$1,166', '14.2%', '19.7%', '#1'],
@@ -279,9 +301,8 @@ def build_slides():
     story.append(PageBreak())
 
     # ============================================================
-    # SLIDE 7: RETENTION & STATISTICAL SUMMARY
+    # SLIDE 8: RETENTION & STATISTICAL SUMMARY
     # ============================================================
-    page_num += 1
     stat_bullets = [
         'Monthly Cohort Retention: Month-1 = 35%, Month-2 = 18%, Month-3 = 12%',
         'Holiday cohorts (Nov/Dec) slightly better at Month-1 (~40%) but same decay',
@@ -303,9 +324,8 @@ def build_slides():
     story.append(PageBreak())
 
     # ============================================================
-    # SLIDE 8: RECOMMENDATIONS & IMPACT
+    # SLIDE 9: RECOMMENDATIONS & IMPACT
     # ============================================================
-    page_num += 1
     rec_table_data = [
         ['Initiative', 'Investment', 'Year 1 Impact', 'Payback', 'Confidence'],
         ['1. Discount Guardrails', '$10K', '$180K–$250K', '&lt;1 mo', '★★★★★'],
@@ -331,38 +351,10 @@ def build_slides():
     story.append(PageBreak())
 
     # ============================================================
-    # SLIDE 9: LIMITATIONS & NEXT STEPS
-    # ============================================================
-    page_num += 1
-    lim_bullets = [
-        'Synthetic data (seed=42) — real behavior may differ in magnitude',
-        'No CAC data — channel ROAS incomplete; must obtain from Marketing Finance',
-        'No COGS — margin impact of discounts understated; revenue proxy used',
-        'Single-year YoY (2025 vs 2026) — longer trend needed for seasonality',
-        'Associational not causal — A/B tests recommended before full rollout',
-        'No return reason codes — cannot distinguish fit vs damage vs remorse',
-        '',
-        'Next Steps (90-day plan):',
-        'Week 1: Present findings; approve Discount Guardrails (quick win)',
-        'Week 2: Obtain CAC by channel; validate channel mix model',
-        'Week 3–4: Design retention email flow; A/B test 10% holdout',
-        'Month 2: Launch guardrails; phase channel budget shift 5%/week',
-        'Month 3: Measure retention lift; iterate; scope VIP program'
-    ]
-    elements = [
-        Paragraph('Limitations &amp; 90-Day Action Plan', styles['SlideTitle']),
-        Paragraph('Honest constraints + concrete next steps for stakeholder execution', styles['SlideSubtitle']),
-        Spacer(1, 3*mm),
-    ] + [Paragraph(f'• {b}', styles['BulletText']) if b else Spacer(1, 2*mm) for b in lim_bullets]
-    story.append(KeepTogether(elements))
-    story.append(PageBreak())
-
-    # ============================================================
     # SLIDE 10: CODE WALKTHROUGH & REPRODUCIBILITY
     # ============================================================
-    page_num += 1
     code_bullets = [
-        'Repository: github.com/janedoe/plp-capstone-A-jane-doe (public)',
+        'Repository: github.com/victorkiplangat/plp-capstone-A-victor-kiplangat (public)',
         '',
         'Structure:',
         '   src/generate_data.py      — Deterministic data generator (seed=42)',

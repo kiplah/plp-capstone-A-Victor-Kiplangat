@@ -1,6 +1,6 @@
 -- Brightmart Retail Analytics: SQL Queries for Capstone Analysis
 -- Database: brightmart.db (orders, customers, products tables)
--- Author: Jane Doe
+-- Author: Victor Kiplangat
 -- Date: 2026-12-03
 -- Each query addresses a specific analytical question from the project brief.
 

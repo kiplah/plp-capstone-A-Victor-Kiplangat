@@ -106,4 +106,4 @@ Brightmart's e-commerce business generates **$4.58M in trailing-12-month revenue
 
 ---
 
-*This analysis is reproducible: clone `plp-capstone-A-jane-doe`, run `pip install -r requirements.txt`, execute notebooks 01→02→03 in order. Dashboard: [Looker Studio Link]. Slides: `reports/slides.pdf`.*
+*This analysis is reproducible: clone `plp-capstone-A-victor-kiplangat`, run `pip install -r requirements.txt`, execute notebooks 01→02→03 in order. Dashboard: [Looker Studio Link]. Slides: `reports/slides.pdf`.*

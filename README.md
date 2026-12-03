@@ -1,6 +1,6 @@
 # PLP Capstone Project — Track A: Retail & Sales
 
-**Repository**: `plp-capstone-A-jane-doe`  
+**Repository**: `plp-capstone-A-victor-kiplangat`  
 **Author**: Victor Kiplangat  
 **Date**: December 3, 2026  
 **Program**: PLP Data Analytics — End-to-End Capstone (Assignment 6A)
@@ -56,7 +56,7 @@ Brightmart, a mid-sized e-commerce retailer, needs to decide how to allocate its
 ## Repository Structure
 
 ```
-plp-capstone-A-jane-doe/
+plp-capstone-A-victor-kiplangat/
 ├── README.md                      # This file
 ├── requirements.txt               # Python dependencies
 ├── data/

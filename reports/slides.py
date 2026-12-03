@@ -35,7 +35,7 @@ class SlidePDF(FPDF):
         self.line(15, 195, 282, 195)
         self.set_font('Helvetica', 'I', 8)
         self.set_text_color(128, 128, 128)
-        self.cell(0, 5, f'Brightmart Capstone — Jane Doe — 2026-12-03 — Page {page_num}/10', align='C')
+        self.cell(0, 5, f'Brightmart Capstone — Victor Kiplangat — 2026-12-03 — Page {page_num}/10', align='C')
 
     def add_slide(self, title, subtitle=None, content_lines=None, bullets=None, image_path=None, image_x=15, image_y=30, image_w=267):
         self.add_page()
@@ -62,7 +62,7 @@ class SlidePDF(FPDF):
 
 pdf = SlidePDF()
 pdf.set_title('Brightmart Capstone Presentation')
-pdf.set_author('Jane Doe')
+pdf.set_author('Victor Kiplangat')
 
 # ============================================================
 # SLIDE 1: TITLE SLIDE
@@ -82,7 +82,7 @@ pdf.set_font('Helvetica', '', 18)
 pdf.cell(297, 12, 'From Data to Decisions: Unlocking Profitable Growth', align='C', ln=True)
 pdf.ln(20)
 pdf.set_font('Helvetica', '', 16)
-pdf.cell(297, 10, 'Presented by: Jane Doe, Junior Data Analyst', align='C', ln=True)
+pdf.cell(297, 10, 'Presented by: Victor Kiplangat, Junior Data Analyst', align='C', ln=True)
 pdf.cell(297, 10, 'Date: December 3, 2026', align='C', ln=True)
 pdf.ln(15)
 pdf.set_font('Helvetica', 'I', 12)
@@ -261,7 +261,7 @@ pdf.add_slide(
     'Code Walkthrough: Fully Reproducible Pipeline',
     'Clone → pip install → run notebooks 01→02→03 → identical results',
     bullets=[
-        'Repository: github.com/janedoe/plp-capstone-A-jane-doe (public)',
+        'Repository: github.com/victorkiplangat/plp-capstone-A-victor-kiplangat (public)',
         '',
         'Structure:',
         '   src/generate_data.py      — Deterministic data generator (seed=42)',
