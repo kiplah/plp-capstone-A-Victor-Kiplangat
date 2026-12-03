@@ -132,7 +132,7 @@ After running, you should have:
 
 ## Dashboard Link
 
-**Looker Studio Dashboard**: [https://lookerstudio.google.com/reporting/your-report-id](https://lookerstudio.google.com/reporting/your-report-id)
+**Looker Studio Dashboard**: [https://datastudio.google.com/reporting/6c91a5ea-a235-442b-a0fa-318e130a9bdd](https://datastudio.google.com/reporting/6c91a5ea-a235-442b-a0fa-318e130a9bdd)
 
 *Dashboard includes:*
 - KPI Scorecards (Revenue, AOV, Return Rate, Repeat Rate)
